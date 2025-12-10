@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <string.h> // Not strictly necessary for this problem, but good practice for string manipulation
+
+int main() {
+    char ch;
+    char s[100]; // Array to store the string
+    char sentence[100]; // Array to store the sentence
+
+    // Take character input
+    scanf("%c", &ch);
+
+    // Take string input (until the first space)
+    scanf("%s", s);
+
+    // Consume the newline character left by the previous scanf
+    // This is crucial to prevent issues when reading the sentence
+    scanf("\n");
+
+    // Take sentence input (until a newline is encountered, then discard the newline)
+    scanf("%[^\n]%*c", sentence);
+
+    // Print the character
+    printf("%c\n", ch);
+
+    // Print the string
+    printf("%s\n", s);
+
+    // Print the sentence
+    printf("%s\n", sentence);
+
+    return 0;
+}
